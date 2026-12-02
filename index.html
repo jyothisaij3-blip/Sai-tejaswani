@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SB Trendy Boutique</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #f5dfe5;
+  --rose: #a45168;
+  --gold: #bd995e;
+  --cream: #fffaf5;
+  --dark: #48343b;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+header {
+  background: var(--pink);
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 {
+  color: var(--rose);
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: var(--gold);
+  margin-top: 8px;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+nav {
+  background: white;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 17px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+nav a {
+  color: var(--rose);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 380px;
+  background: linear-gradient(120deg,#f4dce2,#fff2e9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.hero h2 {
+  font-size: 42px;
+  color: var(--rose);
+  margin: 15px;
+}
+
+.hero p {
+  line-height: 1.8;
+}
+
+button {
+  background: var(--rose);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 8px;
+}
+
+button:hover {
+  background: var(--gold);
+}
+
+.section {
+  padding: 50px 6%;
+  text-align: center;
+}
+
+.section h2 {
+  color: var(--rose);
+  margin-bottom: 20px;
+  font-size: 29px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.product {
+  background: white;
+  padding: 15px;
+  border: 1px solid #ead7d9;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px #eee;
+}
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.product h3 {
+  color: var(--rose);
+  margin: 12px 0;
+}
+
+.price {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.panel {
+  max-width: 450px;
+  margin: 20px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 3px 15px #eee;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #e2c7cc;
+  border-radius: 4px;
+}
+
+.cart-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+footer {
+  background: var(--pink);
+  color: var(--rose);
+  text-align: center;
+  padding: 35px;
+  line-height: 2;
+}
+
+#message {
+  color: var(--rose);
+  margin: 15px;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  .hero h2 {font-size:30px;}
+  nav {gap:13px;}
+  header h1 {font-size:24px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SB TRENDY BOUTIQUE</h1>
+  <p>ELEGANCE • TRADITION • STYLE</p>
+  <p>Your Style, Your Tradition</p>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#shop">SHOP</a>
+  <a href="#about">ABOUT</a>
+  <a href="#login">LOGIN</a>
+  <a href="#cart">CART (<span id="count">0</span>)</a>
+  <a href="#tracking">TRACK ORDER</a>
+</nav>
+
+<section class="hero" id="home">
+  <p>WELCOME TO SB TRENDY BOUTIQUE</p>
+  <h2>Celebrate Your Elegance</h2>
+  <p>Discover beautiful Indian ethnic wear for every special occasion.</p>
+  <p>Traditional beauty with a modern touch.</p>
+  <a href="#shop"><button>SHOP NOW</button></a>
+</section>
+
+<section class="section" id="shop">
+  <h2>Our Exclusive Collection</h2>
+  <p>Explore our latest ethnic fashion collection.</p>
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="section" id="cart">
+  <h2>Shopping Cart</h2>
+  <div id="cartItems">Your cart is empty.</div>
+  <h3 id="total">Total: ₹0</h3>
+  <button onclick="checkout()">Proceed to Checkout</button>
+  <button onclick="clearCart()">Clear Cart</button>
+</section>
+
+<section class="section" id="login">
+  <h2>Customer Login</h2>
+  <div class="panel">
+    <input id="customerName" placeholder="Enter your name">
+    <input id="customerPhone" placeholder="Enter mobile number">
+    <button onclick="login()">Login</button>
+    <p id="loginMessage"></p>
+  </div>
+</section>
+
+<section class="section" id="payment">
+  <h2>Online Payment Demo</h2>
+  <div class="panel">
+    <p>Demo payment interface</p>
+    <select id="paymentMethod">
+      <option>UPI</option>
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+      <option>Cash on Delivery</option>
+    </select>
+    <button onclick="payNow()">Complete Demo Payment</button>
+    <p id="paymentMessage"></p>
+  </div>
+</section>
+
+<section class="section" id="tracking">
+  <h2>Track Your Order</h2>
+  <div class="panel">
+    <input id="orderNumber" placeholder="Enter order ID">
+    <button onclick="trackOrder()">Track Order</button>
+    <p id="trackingMessage"></p>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Our Boutique</h2>
+  <p>
+    SB Trendy Boutique brings you a beautiful collection
+    of Indian ethnic wear. We believe every woman deserves
+    to feel confident, elegant and beautiful.
+  </p>
+  <br>
+  <p>Thank you for choosing SB Trendy Boutique!</p>
+</section>
+
+<footer>
+  <h2>SB TRENDY BOUTIQUE</h2>
+  <p>Elegance in Every Thread</p>
+  <p>WhatsApp: +91 9032024336</p>
+  <p>© 2026 SB Trendy Boutique. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const products = [
+ {
+  name:"Designer Pink Saree",
+  price:2499,
+  image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
+ },
+ 
+ {
+  name:"Elegant Party Wear",
+  price:2999,
+  image:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600"
+ },
+ {
+  name:"Beautiful Festive Wear",
+  price:1499,
+  image:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600"
+ }
+];
+
+let cart = [];
+
+let orderID = "SB1001";
+
+const productList = document.getElementById("productList");
+
+products.forEach((product,index) => {
+ productList.innerHTML += `
+  <div class="product">
+   <img src="${product.image}" alt="${product.name}">
+   <h3>${product.name}</h3>
+   <p class="price">₹${product.price}</p>
+   <button onclick="addToCart(${index})">Add to Cart</button>
+  </div>
+ `;
+});
+
+function addToCart(index) {
+ cart.push(products[index]);
+ renderCart();
+}
+
+function renderCart() {
+ document.getElementById("count").innerText = cart.length;
+
+ document.getElementById("cartItems").innerHTML =
+ cart.length
+ ? cart.map((item,index) => `
+   <div class="cart-item">
+    ${item.name} - ₹${item.price}
+    <button onclick="removeItem(${index})">Remove</button>
+   </div>
+ `).join("")
+ : "Your cart is empty.";
+
+ let total = cart.reduce((sum,item) => sum+item.price,0);
+
+ document.getElementById("total").innerText =
+ "Total: ₹" + total;
+}
+
+function removeItem(index) {
+ cart.splice(index,1);
+ renderCart();
+}
+
+function clearCart() {
+ cart = [];
+ renderCart();
+}
+
+function checkout() {
+ if(cart.length === 0) {
+  alert("Please add products to your cart!");
+  return;
+ }
+
+ document.getElementById("payment")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+function login() {
+ let name = document.getElementById("customerName").value;
+ let phone = document.getElementById("customerPhone").value;
+
+ if(!name || !/^[0-9]{10}$/.test(phone)) {
+  alert("Enter your name and valid 10 digit mobile number.");
+  return;
+ }
+
+ document.getElementById("loginMessage").innerText =
+ "Welcome " + name + "! Demo login successful.";
+}
+
+function payNow() {
+ if(cart.length === 0) {
+  alert("Your shopping cart is empty!");
+  return;
+ }
+
+ let total = cart.reduce((sum,item)=>sum+item.price,0);
+
+ document.getElementById("paymentMessage").innerText =
+ "Demo payment successful! Amount: ₹" + total +
+ ". Your demo order ID is " + orderID + ".";
+
+ cart = [];
+ renderCart();
+}
+
+function trackOrder() {
+ let id = document.getElementById("orderNumber").value;
+
+ if(id === orderID) {
+  document.getElementById("trackingMessage").innerText =
+  "Order " + id + ": Demo order confirmed. Processing.";
+ } else {
+  document.getElementById("trackingMessage").innerText =
+  "Order not found. Try demo order ID: SB1001";
+ }
+}
+
+</script>
+
+</body>
+</html>
